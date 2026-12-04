@@ -141,7 +141,7 @@ export function ActivitySummaryCards({
     return (
       <div
         className={cn(
-          "grid grid-cols-3 gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] sm:gap-3",
+          "grid grid-cols-3 gap-0 sm:gap-0",
           className,
         )}
       >

@@ -157,49 +157,54 @@
 .homepage-rework .homepage-event-live .homepage-event-action { background: #537e50; }
 .homepage-rework .homepage-footer { --background:#102a2c; --card:#1b3736; --muted-foreground:#bdcbc1; --primary:#f5aa62; --border:#49655e; }
 .homepage-zone-gold .homepage-player-card:nth-child(n), .homepage-moment:nth-child(n) { background-color: #ead9b6; }
-.christmas-frame {
+.homepage-activity-frame {
   position: relative;
   isolation: isolate;
   min-width: 0;
-  padding: 38px 48px 52px;
-  border-radius: 28px;
-  background: #102e2e;
-  box-shadow: inset 0 0 0 3px #8c5b34, inset 0 0 35px #041719aa, 0 10px 22px #06181870;
+  padding: 28px 0 8px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
-.christmas-frame::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: -12px;
-  pointer-events: none;
-  border: 58px solid transparent;
-  border-image: url('/panela-natal-moldura.webp') 200 180 200 180 / 58px 58px 58px 58px stretch;
-}
-.christmas-frame-content { position: relative; z-index: 1; min-width: 0; }
-.homepage-activity-content { display: flex; flex-direction: column; gap: 32px; }
+.homepage-activity-content { display: flex; flex-direction: column; gap: 28px; }
 .homepage-activity-summary {
-  --foreground: #242b21;
-  --muted-foreground: #4e5140;
-  --border: #b99c6d;
+  --foreground: #f2ebe0;
+  --muted-foreground: #9eb0a8;
+  --border: #3f5752;
   position: relative;
   gap: 0;
-  padding: 14px 20px;
-  color: #242b21;
-  background: #ecd1a5 url('/panela-paper-wear.webp') center / 700px;
-  border: 2px solid #8d6843;
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 2px #f6e1bc, 0 4px 0 #0a1e1c88;
+  padding: 4px 0;
+  color: #f2ebe0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #3f5752;
+  box-shadow: none;
 }
-.homepage-activity-summary > div { padding: 6px 18px; gap: 7px; }
-.homepage-activity-summary > div + div { border-left: 1px solid #bd9c70; }
-.homepage-activity-summary > div > div:first-child { color: #3f3b28; }
-.homepage-activity-summary p:first-child { font-size: 17px; line-height: 1.25; }
-.homepage-activity-summary p:last-child { font-size: 11px; }
-.homepage-activity-frame .homepage-heatmap { max-width: none; padding: 0 10px 10px; }
-.homepage-activity-frame .homepage-heatmap-title { font-family: var(--font-homepage-headline), serif; font-size: clamp(27px, 3vw, 36px); line-height: 1.1; }
-.homepage-activity-frame .homepage-heatmap-today { color: #ffc073; border-color: #bd8b52; }
-.homepage-activity-frame .homepage-heatmap-day { min-height: 16px; }
-.homepage-activity-frame .homepage-heatmap-weekdays, .homepage-activity-frame .homepage-heatmap-week { grid-template-rows: repeat(7, 16px); }
+.homepage-activity-summary > div { padding: 10px 18px 14px; gap: 8px; }
+.homepage-activity-summary > div + div { border-left: 1px solid #3f5752; }
+.homepage-activity-summary > div > div:first-child { color: #f5aa62; }
+.homepage-activity-summary p:first-child { font-size: 16px; line-height: 1.25; letter-spacing: -0.02em; }
+.homepage-activity-summary p:last-child { font-size: 11px; letter-spacing: 0.02em; }
+.homepage-activity-frame .homepage-heatmap { max-width: none; padding: 0; }
+.homepage-activity-frame .homepage-heatmap-title {
+  font-family: var(--font-homepage-display), serif;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.homepage-activity-frame .homepage-heatmap-today {
+  color: #c9d5cd;
+  border: 0;
+  border-bottom: 1px dashed #6d847b;
+  border-radius: 0;
+  padding: 4px 0;
+  background: transparent;
+}
+.homepage-activity-frame .homepage-heatmap-day { min-height: 14px; border-radius: 2px; }
+.homepage-activity-frame .homepage-heatmap-weekdays,
+.homepage-activity-frame .homepage-heatmap-week { grid-template-rows: repeat(7, 14px); }
 .homepage-rework #atividade { margin-bottom: 85px; }
 .homepage-rework .landing-cell, .homepage-player-card { border-top-color: #d5dfcf; }
 .homepage-waypoint { background: #d9e8da; }
@@ -265,15 +270,14 @@
   .homepage-district-intro .homepage-district-copy { width: 100%; }
   .homepage-district-intro .homepage-chapter-sign > p { font-size: 19px; }
   .homepage-christmas-scene { width: 85%; max-height: 165px; right: -8%; bottom: -5px; }
-  .christmas-frame { padding: 28px 24px 40px; border-radius: 18px; }
-  .christmas-frame::before { inset: -8px; border-width: 36px; border-image-width: 36px; }
-  .homepage-activity-content { gap: 24px; }
-  .homepage-activity-summary { grid-template-columns: 1fr; padding: 10px 15px; }
-  .homepage-activity-summary > div { flex-direction: row; align-items: center; padding: 9px 4px; gap: 10px; }
+  .homepage-activity-frame { padding: 18px 0 4px; }
+  .homepage-activity-content { gap: 22px; }
+  .homepage-activity-summary { grid-template-columns: 1fr; padding: 0; }
+  .homepage-activity-summary > div { flex-direction: row; align-items: center; padding: 12px 0; gap: 10px; }
   .homepage-activity-summary > div:first-child { grid-column: auto; border-bottom: 0; }
-  .homepage-activity-summary > div + div { border-left: 0; border-top: 1px solid #bd9c70; }
+  .homepage-activity-summary > div + div { border-left: 0; border-top: 1px solid #3f5752; }
   .homepage-activity-summary p:first-child { font-size: 14px; }
-  .homepage-activity-frame .homepage-heatmap { padding: 0 4px 8px; }
+  .homepage-activity-frame .homepage-heatmap { padding: 0; }
   .homepage-activity-frame .homepage-heatmap-calendar { min-width: 550px; }
   .homepage-activity-frame .homepage-heatmap-range::after { content: "Deslize para ver todos os meses →"; flex-basis: 100%; font-size: 10px; color: var(--muted-foreground); }
   .homepage-rework #atividade { margin-bottom: 70px; }

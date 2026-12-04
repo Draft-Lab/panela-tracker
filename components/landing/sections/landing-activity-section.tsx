@@ -3,7 +3,6 @@ import { createClient } from "@/lib/supabase/server"
 import { fetchJogatinasForHeatmap } from "@/lib/fetch-landing-data"
 import { ActivityHeatmap } from "@/components/activity-heatmap"
 import { ActivitySummaryCards } from "@/components/activity-summary-cards"
-import { ChristmasFrame } from "@/components/landing/christmas-frame"
 import type { Game, Jogatina } from "@/lib/types"
 
 export async function LandingActivitySection(): Promise<ReactElement> {
@@ -16,7 +15,7 @@ export async function LandingActivitySection(): Promise<ReactElement> {
   }))
 
   return (
-    <ChristmasFrame className="homepage-activity-frame">
+    <div className="homepage-activity-frame">
       <div className="homepage-activity-content">
         <ActivitySummaryCards
           jogatinas={heatmapJogatinas}
@@ -26,6 +25,6 @@ export async function LandingActivitySection(): Promise<ReactElement> {
 
         <ActivityHeatmap jogatinas={heatmapSessions} />
       </div>
-    </ChristmasFrame>
+    </div>
   )
 }
