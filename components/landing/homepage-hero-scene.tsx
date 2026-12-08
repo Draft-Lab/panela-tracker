@@ -12,6 +12,5 @@ export function HomepageHeroScene() {
     <div className="homepage-hero-art homepage-hero-crossover">
       <img src="/panela-crossover-natal.png" alt="Os personagens da panela reunidos ao redor da fogueira em um acampamento natalino na neve." width={1536} height={1024} fetchPriority="high" decoding="async" />
     </div>
-    <span className="homepage-scroll-note" aria-hidden="true">A jogatina continua por aqui ↓</span>
   </div>
 }

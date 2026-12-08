@@ -1,11 +1,9 @@
 import { Suspense } from "react"
 import { Bree_Serif, Pirata_One, Kalam } from "next/font/google"
-import { HomepagePortal } from "@/components/landing/homepage-portal"
 import { LandingNavigation } from "@/components/landing/landing-navigation"
-import { HomepageChapter } from "@/components/landing/homepage-chapter"
-import { HomepageJourney } from "@/components/landing/homepage-journey"
 import { HomepageHeroScene } from "@/components/landing/homepage-hero-scene"
 import { HomepageFooter } from "@/components/landing/homepage-footer"
+import { HomepageJourney } from "@/components/landing/homepage-journey"
 import { LandingSection } from "@/components/landing/landing-section"
 import { LandingShell } from "@/components/landing/landing-shell"
 import { LandingHeroSkeleton } from "@/components/landing/skeletons/landing-hero-skeleton"
@@ -23,6 +21,7 @@ import { rsc } from "@/lib/rsc"
 import "./homepage.css"
 import "./homepage-world.css"
 import "./homepage-christmas.css"
+import "./homepage-lobby.css"
 
 const display = Bree_Serif({ subsets: ["latin"], weight: "400", variable: "--font-homepage-display", display: "swap" })
 const headline = Pirata_One({ subsets: ["latin"], weight: "400", variable: "--font-homepage-headline", display: "swap" })
@@ -51,11 +50,10 @@ export default function LandingPage() {
           </Suspense>
         </section>
 
+        <div className="homepage-feed">
         <HomepageJourney>
-        <LandingSection stop="01"
+        <LandingSection
           id="agora"
-          decoration="gifts"
-          eyebrow="Ao vivo"
           title="O que estamos jogando"
           description="Sessões em andamento e quem está online agora."
         >
@@ -63,7 +61,7 @@ export default function LandingPage() {
             <CurrentGamesSection />
           </Suspense>
         </LandingSection>
-        <LandingSection stop="02"
+        <LandingSection
           id="atividade"
           title="Atividade ao longo do tempo"
           description="Heatmap dos últimos 6 meses e resumo de frequência."
@@ -71,10 +69,9 @@ export default function LandingPage() {
           <Suspense fallback={<LandingSectionSkeleton variant="heatmap" />}>
             <ActivitySection />
           </Suspense>
-          <HomepagePortal tone="blue" />
         </LandingSection>
 
-        <LandingSection stop="03" className="homepage-zone-green"
+        <LandingSection className="homepage-zone-green"
           id="jogos"
           title="Jogos do grupo"
           description="Os três jogos com mais sessões em que 2 ou mais pessoas jogaram juntas."
@@ -84,7 +81,7 @@ export default function LandingPage() {
           </Suspense>
         </LandingSection>
 
-        <LandingSection stop="04" className="homepage-zone-green"
+        <LandingSection className="homepage-zone-green"
           id="vergonha"
           title="Hall da vergonha"
           description="Os três maiores dropadores do grupo."
@@ -94,9 +91,8 @@ export default function LandingPage() {
           </Suspense>
         </LandingSection>
 
-        <LandingSection stop="05" className="homepage-zone-green"
+        <LandingSection className="homepage-zone-green"
           id="timeline"
-          decoration="tree"
           title="Quem puxou a próxima?"
           description="As últimas sessões da panela, direto do lobby."
         >
@@ -105,8 +101,7 @@ export default function LandingPage() {
           </Suspense>
         </LandingSection>
 
-        <HomepageChapter tone="gold" number="III" label="Quem faz a panela" note="Cada jogador, uma história." />
-        <LandingSection stop="06" className="homepage-zone-gold"
+        <LandingSection className="homepage-zone-gold"
           id="metricas"
           title="Como a gente joga"
           description="Distribuição de status e duração média das sessões."
@@ -116,7 +111,7 @@ export default function LandingPage() {
           </Suspense>
         </LandingSection>
 
-        <LandingSection stop="07" className="homepage-zone-gold"
+        <LandingSection className="homepage-zone-gold"
           id="perfis"
           title="Perfis do grupo"
           description="Tempo total, sessões e comportamento de cada membro."
@@ -126,18 +121,17 @@ export default function LandingPage() {
           </Suspense>
         </LandingSection>
 
-        <LandingSection stop="08" className="homepage-zone-gold"
+        <LandingSection className="homepage-zone-gold"
           id="destaques"
-          eyebrow="Recordes"
           title="Momentos marcantes"
           description="O maior retorno, a maior sessão em grupo e o último jogo zerado."
         >
           <Suspense fallback={<LandingSectionSkeleton variant="list" />}>
             <HighlightsSection />
           </Suspense>
-          <HomepagePortal tone="gold" />
         </LandingSection>
         </HomepageJourney>
+        </div>
       </main>
 
       <HomepageFooter />
